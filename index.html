@@ -4,817 +4,208 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Project Tenji</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #040810;
-      --surface: #0a1628;
-      --surface2: #0f1f3d;
-      --border: rgba(99, 179, 237, 0.12);
-      --accent: #63b3ed;
-      --accent2: #9f7aea;
-      --accent3: #68d391;
-      --text: #e2e8f0;
-      --text-muted: #718096;
-      --gold: #f6c90e;
-    }
-
-    html { scroll-behavior: smooth; }
-
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
-      min-height: 100vh;
+      background: #ffffff;
+      color: #000000;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 14px;
+      margin: 0;
+      padding: 0;
     }
 
-    /* ── CANVAS BACKGROUND ─────────────────────────────────────── */
-    #cosmos {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
+    #page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 30px 20px 60px;
     }
 
-    /* ── LAYOUT ────────────────────────────────────────────────── */
-    .wrap { position: relative; z-index: 1; }
-
-    /* ── NAV ───────────────────────────────────────────────────── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1rem 2.5rem;
-      background: rgba(4, 8, 16, 0.75);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
+    h1 {
+      font-size: 22px;
+      font-weight: bold;
+      margin: 0 0 4px 0;
+      letter-spacing: 0;
     }
 
-    .nav-logo {
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 600;
-      font-size: 1.1rem;
-      color: var(--accent);
-      letter-spacing: 0.08em;
-      text-decoration: none;
+    h2 {
+      font-size: 15px;
+      font-weight: bold;
+      margin: 28px 0 8px 0;
+      border-bottom: 1px solid #000000;
+      padding-bottom: 3px;
     }
 
-    .nav-logo span { color: var(--gold); }
-
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.875rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--text); }
-
-    /* ── HERO ──────────────────────────────────────────────────── */
-    .hero {
-      min-height: 100vh;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      text-align: center;
-      padding: 6rem 2rem 4rem;
-    }
-
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: rgba(99, 179, 237, 0.08);
-      border: 1px solid rgba(99, 179, 237, 0.25);
-      border-radius: 999px;
-      padding: 0.35rem 1rem;
-      font-size: 0.75rem;
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--accent);
-      letter-spacing: 0.1em;
-      margin-bottom: 2rem;
-    }
-
-    .hero-badge::before {
-      content: '';
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--accent3);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(1.5); }
-    }
-
-    .hero-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(3.5rem, 10vw, 7rem);
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #fff 0%, #63b3ed 50%, #9f7aea 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 1rem;
-    }
-
-    .hero-sub {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1rem;
-      color: var(--text-muted);
-      margin-bottom: 1.5rem;
-      letter-spacing: 0.05em;
-    }
-
-    .hero-desc {
-      max-width: 560px;
-      font-size: 1.125rem;
-      color: #94a3b8;
-      line-height: 1.75;
-      margin-bottom: 2.5rem;
-    }
-
-    .hero-equation {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.9rem;
-      color: rgba(99, 179, 237, 0.5);
-      margin-bottom: 3rem;
-      letter-spacing: 0.05em;
-    }
-
-    .cta-group { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
-
-    .btn {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.75rem 1.75rem;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.2s;
-      cursor: pointer;
-      border: none;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #040810;
-    }
-    .btn-primary:hover { background: #90cdf4; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(99,179,237,0.35); }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-ghost:hover { background: var(--surface); border-color: var(--accent); transform: translateY(-2px); }
-
-    /* ── SCROLL INDICATOR ──────────────────────────────────────── */
-    .scroll-indicator {
-      position: absolute;
-      bottom: 2.5rem;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
-      color: var(--text-muted);
-      font-size: 0.75rem;
-      animation: bounce 2s infinite;
-    }
-
-    .scroll-indicator svg { width: 20px; height: 20px; }
-
-    @keyframes bounce {
-      0%, 100% { transform: translateX(-50%) translateY(0); }
-      50% { transform: translateX(-50%) translateY(6px); }
-    }
-
-    /* ── STATS BAR ─────────────────────────────────────────────── */
-    .stats {
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      background: rgba(10, 22, 40, 0.6);
-      padding: 2.5rem;
-      display: flex; justify-content: center; gap: 5rem;
-      flex-wrap: wrap;
-    }
-
-    .stat { text-align: center; }
-    .stat-num {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.5rem;
-      font-weight: 700;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .stat-label { font-size: 0.8rem; color: var(--text-muted); letter-spacing: 0.08em; margin-top: 0.25rem; }
-
-    /* ── SECTION ───────────────────────────────────────────────── */
-    section { padding: 6rem 2rem; }
-
-    .section-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.15em;
-      color: var(--accent);
-      margin-bottom: 1rem;
-      text-transform: uppercase;
-    }
-
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 700;
-      line-height: 1.2;
-      margin-bottom: 1rem;
-    }
-
-    .section-desc { color: #94a3b8; font-size: 1.05rem; line-height: 1.75; max-width: 560px; }
-
-    /* ── NOTES GRID ────────────────────────────────────────────── */
-    .notes-section { max-width: 1300px; margin: 0 auto; }
-    .notes-header { margin-bottom: 3rem; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-      cursor: default;
-    }
-
-    .card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 16px;
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
-    .card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-    }
-
-    .card:hover::before { opacity: 1; }
-
-    /* per-card accent colors */
-    .card-mech  { --c: #63b3ed; } .card-mech::before  { background: radial-gradient(circle at top left, rgba(99,179,237,0.07), transparent 60%); }
-    .card-qm    { --c: #9f7aea; } .card-qm::before    { background: radial-gradient(circle at top left, rgba(159,122,234,0.07), transparent 60%); }
-    .card-qit   { --c: #f6ad55; } .card-qit::before   { background: radial-gradient(circle at top left, rgba(246,173,85,0.07), transparent 60%); }
-    .card-stat  { --c: #68d391; } .card-stat::before  { background: radial-gradient(circle at top left, rgba(104,211,145,0.07), transparent 60%); }
-    .card-thermo{ --c: #fc8181; } .card-thermo::before{ background: radial-gradient(circle at top left, rgba(252,129,129,0.07), transparent 60%); }
-    .card-cpp   { --c: #76e4f7; } .card-cpp::before   { background: radial-gradient(circle at top left, rgba(118,228,247,0.07), transparent 60%); }
-    .card-py    { --c: #f6c90e; } .card-py::before    { background: radial-gradient(circle at top left, rgba(246,201,14,0.07), transparent 60%); }
-
-    .card:hover { border-color: var(--c); }
-
-    .card-icon {
-      width: 48px; height: 48px;
-      border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.4rem;
-      margin-bottom: 1.25rem;
-      background: color-mix(in srgb, var(--c) 15%, transparent);
-      border: 1px solid color-mix(in srgb, var(--c) 25%, transparent);
-    }
-
-    .card-tag {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.1em;
-      padding: 0.2rem 0.65rem;
-      border-radius: 999px;
-      background: color-mix(in srgb, var(--c) 12%, transparent);
-      color: var(--c);
-      margin-bottom: 0.75rem;
-      border: 1px solid color-mix(in srgb, var(--c) 20%, transparent);
-    }
-
-    .card-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      color: var(--text);
-    }
-
-    .card-desc {
-      font-size: 0.875rem;
-      color: var(--text-muted);
+    p {
+      margin: 6px 0 10px;
       line-height: 1.6;
-      margin-bottom: 1.5rem;
     }
 
-    .card-equation {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: color-mix(in srgb, var(--c) 60%, transparent);
-      background: color-mix(in srgb, var(--c) 6%, transparent);
-      border: 1px solid color-mix(in srgb, var(--c) 12%, transparent);
-      border-radius: 6px;
-      padding: 0.6rem 0.9rem;
-      margin-bottom: 1.5rem;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+    a {
+      color: #0000cc;
+      text-decoration: underline;
     }
 
-    .card-footer {
-      display: flex; align-items: center; justify-content: space-between;
-      border-top: 1px solid var(--border);
-      padding-top: 1.25rem;
+    a:visited { color: #551a8b; }
+    a:hover   { color: #cc0000; }
+
+    hr {
+      border: none;
+      border-top: 1px solid #cccccc;
+      margin: 20px 0;
     }
 
-    .card-meta { font-size: 0.75rem; color: var(--text-muted); }
-
-    .btn-dl {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      background: color-mix(in srgb, var(--c) 15%, transparent);
-      color: var(--c);
-      border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
-      padding: 0.45rem 1rem;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.2s;
-    }
-    .btn-dl:hover {
-      background: color-mix(in srgb, var(--c) 25%, transparent);
-      transform: translateY(-1px);
-    }
-    .btn-dl svg { width: 14px; height: 14px; }
-
-    /* ── ABOUT ─────────────────────────────────────────────────── */
-    .about-section {
-      max-width: 1300px; margin: 0 auto;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
-      align-items: center;
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 10px;
     }
 
-    .about-visual {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 2.5rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      line-height: 2;
-      position: relative;
-      overflow: hidden;
+    th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 2px solid #000000;
+      padding: 5px 10px 5px 0;
     }
 
-    .about-visual::before {
-      content: '';
-      position: absolute;
-      top: -60px; right: -60px;
-      width: 200px; height: 200px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(99,179,237,0.08), transparent 70%);
+    td {
+      padding: 7px 10px 7px 0;
+      border-bottom: 1px solid #e0e0e0;
+      vertical-align: top;
     }
 
-    .about-visual .kw { color: #9f7aea; }
-    .about-visual .fn { color: #63b3ed; }
-    .about-visual .str { color: #68d391; }
-    .about-visual .cmt { color: #4a5568; }
-    .about-visual .num { color: #f6ad55; }
+    .title-col { width: 40%; font-weight: bold; }
+    .lang-col  { width: 12%; color: #555555; font-size: 13px; }
+    .desc-col  { width: 36%; color: #333333; font-size: 13px; }
+    .dl-col    { width: 12%; text-align: right; white-space: nowrap; }
 
-    .author-cards { display: flex; flex-direction: column; gap: 1rem; margin-top: 2.5rem; }
-
-    .author-card {
-      display: flex; align-items: center; gap: 1rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem 1.5rem;
-      transition: border-color 0.2s;
-    }
-    .author-card:hover { border-color: var(--accent); }
-
-    .author-avatar {
-      width: 44px; height: 44px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 0.9rem; color: white;
-      flex-shrink: 0;
+    .header-block {
+      border-left: 4px solid #000000;
+      padding-left: 14px;
+      margin-bottom: 20px;
     }
 
-    .author-name { font-weight: 600; font-size: 0.9rem; }
-    .author-role { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.1rem; }
-
-    /* ── FOOTER ────────────────────────────────────────────────── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 3rem 2.5rem;
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 1rem;
+    .subtitle {
+      font-size: 13px;
+      color: #555555;
+      margin: 0;
     }
 
-    .footer-brand {
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 600;
-      color: var(--accent);
-      font-size: 1rem;
+    .footer {
+      margin-top: 40px;
+      font-size: 12px;
+      color: #888888;
     }
-    .footer-brand span { color: var(--gold); }
 
-    .footer-copy { font-size: 0.8rem; color: var(--text-muted); }
-
-    .footer-links { display: flex; gap: 1.5rem; }
-    .footer-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.8rem;
-      transition: color 0.2s;
-    }
-    .footer-links a:hover { color: var(--accent); }
-
-    /* ── RESPONSIVE ────────────────────────────────────────────── */
-    @media (max-width: 768px) {
-      nav { padding: 1rem 1.25rem; }
-      .nav-links { display: none; }
-      .stats { gap: 2rem; }
-      .about-section { grid-template-columns: 1fr; gap: 2.5rem; }
-      footer { flex-direction: column; text-align: center; }
+    .notice {
+      background: #f8f8f0;
+      border: 1px solid #cccccc;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #333333;
+      margin: 16px 0;
     }
   </style>
 </head>
 <body>
+<div id="page">
 
-<canvas id="cosmos"></canvas>
-
-<div class="wrap">
-
-  <!-- NAV -->
-  <nav>
-    <a class="nav-logo" href="#">Tenji<span>.</span></a>
-    <ul class="nav-links">
-      <li><a href="#notes">Notes</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="https://github.com/le-sawe/Tenji" target="_blank">GitHub</a></li>
-    </ul>
-  </nav>
-
-  <!-- HERO -->
-  <div class="hero">
-    <div class="hero-badge">Project Tenji &nbsp;·&nbsp; Open Science Notes</div>
-    <h1 class="hero-title">Project<br/>Tenji</h1>
-    <p class="hero-sub">// physics &amp; computing &nbsp;·&nbsp; LaTeX notes</p>
-    <p class="hero-desc">
-      A curated collection of handcrafted lecture notes spanning theoretical physics and
-      computer science — typeset in LaTeX, freely available to everyone.
-    </p>
-    <div class="hero-equation">
-      iℏ ∂ψ/∂t = Ĥψ &nbsp;·&nbsp; F = ma &nbsp;·&nbsp; ΔS ≥ 0 &nbsp;·&nbsp; ∇·E = ρ/ε₀
-    </div>
-    <div class="cta-group">
-      <a class="btn btn-primary" href="#notes">Browse Notes ↓</a>
-      <a class="btn btn-ghost" href="https://github.com/le-sawe/Tenji" target="_blank">View on GitHub</a>
-    </div>
-    <div class="scroll-indicator">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M12 5v14M5 12l7 7 7-7"/>
-      </svg>
-    </div>
+  <div class="header-block">
+    <h1>Project Tenji</h1>
+    <p class="subtitle">Physics &amp; Computing &mdash; Open Lecture Notes &mdash; typeset in LaTeX</p>
   </div>
 
-  <!-- STATS -->
-  <div class="stats">
-    <div class="stat">
-      <div class="stat-num">7</div>
-      <div class="stat-label">Subjects</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">∞</div>
-      <div class="stat-label">Free Forever</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">LaTeX</div>
-      <div class="stat-label">Typeset With</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">2</div>
-      <div class="stat-label">Authors</div>
-    </div>
+  <hr />
+
+  <div class="notice">
+    All documents are free to download and use.
+    Source files are available on <a href="https://github.com/le-sawe/Tenji">GitHub</a>.
+    Contact: <a href="mailto:contact@tenji.org">contact@tenji.org</a>
   </div>
 
-  <!-- NOTES -->
-  <section id="notes">
-    <div class="notes-section">
-      <div class="notes-header">
-        <div class="section-label">// 01 &nbsp; The Collection</div>
-        <h2 class="section-title">Lecture Notes</h2>
-        <p class="section-desc">Seven subjects, typeset with precision. Click any card to download the PDF.</p>
-      </div>
+  <h2>Physics</h2>
+  <table>
+    <tr>
+      <th class="title-col">Title</th>
+      <th class="lang-col">Language</th>
+      <th class="desc-col">Topics</th>
+      <th class="dl-col">Download</th>
+    </tr>
+    <tr>
+      <td class="title-col">M&eacute;canique</td>
+      <td class="lang-col">French</td>
+      <td class="desc-col">Newton&rsquo;s laws, Lagrangian mechanics, angular momentum, pendulums</td>
+      <td class="dl-col"><a href="https://github.com/le-sawe/Tenji/raw/main/Mecanique/Mecanique.pdf">[PDF]</a></td>
+    </tr>
+    <tr>
+      <td class="title-col">Quantum Physics</td>
+      <td class="lang-col">English</td>
+      <td class="desc-col">Postulates, wave functions, Schr&ouml;dinger equation, operators</td>
+      <td class="dl-col"><a href="https://github.com/le-sawe/Tenji/raw/main/Quantum/Quantum.pdf">[PDF]</a></td>
+    </tr>
+    <tr>
+      <td class="title-col">Quantum Information Theory</td>
+      <td class="lang-col">English</td>
+      <td class="desc-col">Bits, qubits, quantum gates, entanglement, information theory</td>
+      <td class="dl-col"><a href="https://github.com/le-sawe/Tenji/raw/main/Quantum%20Information%20Theory/QIT.pdf">[PDF]</a></td>
+    </tr>
+    <tr>
+      <td class="title-col">Physique Statistique</td>
+      <td class="lang-col">French</td>
+      <td class="desc-col">Statistical ensembles, entropy, partition functions, Boltzmann</td>
+      <td class="dl-col"><a href="https://github.com/le-sawe/Tenji/raw/main/Statistique/Statistique.pdf">[PDF]</a></td>
+    </tr>
+    <tr>
+      <td class="title-col">Thermodynamique</td>
+      <td class="lang-col">French</td>
+      <td class="desc-col">Laws of thermodynamics, heat, work, internal energy, entropy</td>
+      <td class="dl-col"><a href="https://github.com/le-sawe/Tenji/raw/main/Thermodynamique/Thermodynamique.pdf">[PDF]</a></td>
+    </tr>
+  </table>
 
-      <div class="grid">
+  <h2>Computing</h2>
+  <table>
+    <tr>
+      <th class="title-col">Title</th>
+      <th class="lang-col">Language</th>
+      <th class="desc-col">Topics</th>
+      <th class="dl-col">Download</th>
+    </tr>
+    <tr>
+      <td class="title-col">C++</td>
+      <td class="lang-col">English</td>
+      <td class="desc-col">Data types, pointers, classes, control flow, standard library</td>
+      <td class="dl-col"><a href="https://github.com/le-sawe/Tenji/raw/main/Cpp/Cpp.pdf">[PDF]</a></td>
+    </tr>
+    <tr>
+      <td class="title-col">Python</td>
+      <td class="lang-col">English</td>
+      <td class="desc-col">Algorithms, data structures, functions &mdash; based on AUB EECE230X</td>
+      <td class="dl-col"><a href="https://github.com/le-sawe/Tenji/raw/main/Python/Python.pdf">[PDF]</a></td>
+    </tr>
+  </table>
 
-        <!-- Mécanique -->
-        <div class="card card-mech">
-          <div class="card-icon">⚙️</div>
-          <span class="card-tag">PHYSICS · FR</span>
-          <h3 class="card-title">Mécanique</h3>
-          <p class="card-desc">Classical mechanics from Newton's laws to Lagrangian formalism, angular momentum, pendulums, and conservative forces.</p>
-          <div class="card-equation">F⃗ = mа⃗ &nbsp;·&nbsp; L = T − V &nbsp;·&nbsp; d/dt(∂L/∂q̇) = ∂L/∂q</div>
-          <div class="card-footer">
-            <span class="card-meta">French &nbsp;·&nbsp; PDF</span>
-            <a class="btn-dl" href="https://github.com/le-sawe/Tenji/raw/main/Mecanique/Mecanique.pdf" target="_blank">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3v13M5 15l7 7 7-7"/><path d="M3 21h18"/></svg>
-              Download
-            </a>
-          </div>
-        </div>
+  <hr />
 
-        <!-- Quantum Physics -->
-        <div class="card card-qm">
-          <div class="card-icon">⚛️</div>
-          <span class="card-tag">PHYSICS · EN</span>
-          <h3 class="card-title">Quantum Physics</h3>
-          <p class="card-desc">Postulates of quantum mechanics, wave functions, the Schrödinger equation, operators, and measurement theory.</p>
-          <div class="card-equation">iℏ ∂ψ/∂t = −ℏ²/2m ∇²ψ + Vψ</div>
-          <div class="card-footer">
-            <span class="card-meta">English &nbsp;·&nbsp; PDF</span>
-            <a class="btn-dl" href="https://github.com/le-sawe/Tenji/raw/main/Quantum/Quantum.pdf" target="_blank">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3v13M5 15l7 7 7-7"/><path d="M3 21h18"/></svg>
-              Download
-            </a>
-          </div>
-        </div>
+  <h2>About</h2>
+  <p>
+    Project Tenji is a collection of academic notes written by
+    Khalil Salahat and Mohamad El Moussawi.
+    Documents cover university-level physics and introductory computing,
+    written in French and English.
+  </p>
+  <p>
+    All notes are typeset in LaTeX. Source <code>.tex</code> files are included in the repository.
+  </p>
 
-        <!-- QIT -->
-        <div class="card card-qit">
-          <div class="card-icon">🔮</div>
-          <span class="card-tag">QUANTUM INFO · EN</span>
-          <h3 class="card-title">Quantum Information Theory</h3>
-          <p class="card-desc">From classical bits to qubits, quantum gates, entanglement, and the mathematics of quantum information.</p>
-          <div class="card-equation">|ψ⟩ = α|0⟩ + β|1⟩ &nbsp;·&nbsp; |α|² + |β|² = 1</div>
-          <div class="card-footer">
-            <span class="card-meta">English &nbsp;·&nbsp; PDF</span>
-            <a class="btn-dl" href="https://github.com/le-sawe/Tenji/raw/main/Quantum%20Information%20Theory/QIT.pdf" target="_blank">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3v13M5 15l7 7 7-7"/><path d="M3 21h18"/></svg>
-              Download
-            </a>
-          </div>
-        </div>
-
-        <!-- Statistique -->
-        <div class="card card-stat">
-          <div class="card-icon">📊</div>
-          <span class="card-tag">PHYSICS · FR</span>
-          <h3 class="card-title">Physique Statistique</h3>
-          <p class="card-desc">Statistical mechanics, entropy, thermodynamic ensembles, partition functions, and the Boltzmann distribution.</p>
-          <div class="card-equation">S = k_B ln Ω &nbsp;·&nbsp; Z = Σ e^(−βE_i)</div>
-          <div class="card-footer">
-            <span class="card-meta">French &nbsp;·&nbsp; PDF</span>
-            <a class="btn-dl" href="https://github.com/le-sawe/Tenji/raw/main/Statistique/Statistique.pdf" target="_blank">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3v13M5 15l7 7 7-7"/><path d="M3 21h18"/></svg>
-              Download
-            </a>
-          </div>
-        </div>
-
-        <!-- Thermodynamique -->
-        <div class="card card-thermo">
-          <div class="card-icon">🌡️</div>
-          <span class="card-tag">PHYSICS · FR</span>
-          <h3 class="card-title">Thermodynamique</h3>
-          <p class="card-desc">The laws of thermodynamics, heat, work, internal energy, entropy and irreversibility.</p>
-          <div class="card-equation">dU = δQ − δW &nbsp;·&nbsp; ΔS_universe ≥ 0</div>
-          <div class="card-footer">
-            <span class="card-meta">French &nbsp;·&nbsp; PDF</span>
-            <a class="btn-dl" href="https://github.com/le-sawe/Tenji/raw/main/Thermodynamique/Thermodynamique.pdf" target="_blank">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3v13M5 15l7 7 7-7"/><path d="M3 21h18"/></svg>
-              Download
-            </a>
-          </div>
-        </div>
-
-        <!-- C++ -->
-        <div class="card card-cpp">
-          <div class="card-icon">⌨️</div>
-          <span class="card-tag">PROGRAMMING · EN</span>
-          <h3 class="card-title">C++</h3>
-          <p class="card-desc">C++ fundamentals: data types, control flow, pointers, classes, and standard library features based on cplusplus.com.</p>
-          <div class="card-equation">#include &lt;iostream&gt; &nbsp;·&nbsp; int main() { ... }</div>
-          <div class="card-footer">
-            <span class="card-meta">English &nbsp;·&nbsp; PDF</span>
-            <a class="btn-dl" href="https://github.com/le-sawe/Tenji/raw/main/Cpp/Cpp.pdf" target="_blank">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3v13M5 15l7 7 7-7"/><path d="M3 21h18"/></svg>
-              Download
-            </a>
-          </div>
-        </div>
-
-        <!-- Python -->
-        <div class="card card-py">
-          <div class="card-icon">🐍</div>
-          <span class="card-tag">PROGRAMMING · EN</span>
-          <h3 class="card-title">Python</h3>
-          <p class="card-desc">Python programming from algorithms to data structures. Based on AUB course EECE230X.</p>
-          <div class="card-equation">def f(x): return x**2 &nbsp;·&nbsp; λ = 2^n ≥ m</div>
-          <div class="card-footer">
-            <span class="card-meta">English &nbsp;·&nbsp; PDF</span>
-            <a class="btn-dl" href="https://github.com/le-sawe/Tenji/raw/main/Python/Python.pdf" target="_blank">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3v13M5 15l7 7 7-7"/><path d="M3 21h18"/></svg>
-              Download
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about" style="background: rgba(10,22,40,0.4); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
-    <div class="about-section">
-      <div>
-        <div class="section-label">// 02 &nbsp; The Project</div>
-        <h2 class="section-title">About Project<br/>Tenji</h2>
-        <p class="section-desc" style="margin-bottom:1.5rem;">
-          Tenji is a free, open-source collection of academic notes maintained by two
-          physics students. Every document is carefully written in LaTeX and covers
-          both university courses and independent study.
-        </p>
-        <p class="section-desc" style="margin-bottom:2rem;">
-          The project is designed to be a living resource — updated regularly as we
-          study deeper into physics and computing.
-        </p>
-        <div class="author-cards">
-          <div class="author-card">
-            <div class="author-avatar">KS</div>
-            <div>
-              <div class="author-name">Khalil Salahat</div>
-              <div class="author-role">Co-author &nbsp;·&nbsp; Project Tenji</div>
-            </div>
-          </div>
-          <div class="author-card">
-            <div class="author-avatar">ME</div>
-            <div>
-              <div class="author-name">Mohamad El Moussawi</div>
-              <div class="author-role">Co-author &nbsp;·&nbsp; Project Tenji</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="about-visual">
-        <div><span class="cmt">// Project Tenji — tenji.org</span></div>
-        <div><span class="cmt">// contact@tenji.org</span></div>
-        <div>&nbsp;</div>
-        <div><span class="kw">subjects</span> = [</div>
-        <div>&nbsp; <span class="str">"Mécanique"</span>,</div>
-        <div>&nbsp; <span class="str">"Quantum Physics"</span>,</div>
-        <div>&nbsp; <span class="str">"Quantum Info Theory"</span>,</div>
-        <div>&nbsp; <span class="str">"Physique Statistique"</span>,</div>
-        <div>&nbsp; <span class="str">"Thermodynamique"</span>,</div>
-        <div>&nbsp; <span class="str">"C++"</span>,</div>
-        <div>&nbsp; <span class="str">"Python"</span>,</div>
-        <div>]</div>
-        <div>&nbsp;</div>
-        <div><span class="kw">typeset</span> = <span class="str">"LaTeX"</span></div>
-        <div><span class="kw">license</span> = <span class="str">"open"</span></div>
-        <div><span class="kw">price</span>   = <span class="num">0</span></div>
-        <div>&nbsp;</div>
-        <div><span class="cmt">// © 2024 Khalil & Mohamad</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-brand">Tenji<span>.</span></div>
-    <div class="footer-copy">© 2024 Khalil Salahat & Mohamad El Moussawi</div>
-    <div class="footer-links">
-      <a href="https://github.com/le-sawe/Tenji" target="_blank">GitHub</a>
-      <a href="mailto:contact@tenji.org">Contact</a>
-    </div>
-  </footer>
+  <div class="footer">
+    <hr />
+    &copy; 2024 Khalil Salahat &amp; Mohamad El Moussawi &mdash;
+    <a href="https://github.com/le-sawe/Tenji">github.com/le-sawe/Tenji</a>
+  </div>
 
 </div>
-
-<!-- COSMOS ANIMATION -->
-<script>
-(function() {
-  const canvas = document.getElementById('cosmos');
-  const ctx = canvas.getContext('2d');
-
-  let W, H, stars, nebulae;
-
-  function resize() {
-    W = canvas.width  = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-  }
-
-  function mkStars(n) {
-    return Array.from({ length: n }, () => ({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: Math.random() * 1.4 + 0.3,
-      a: Math.random(),
-      da: (Math.random() - 0.5) * 0.008,
-      vx: (Math.random() - 0.5) * 0.08,
-      vy: (Math.random() - 0.5) * 0.08,
-      hue: [210, 260, 140, 30][Math.floor(Math.random() * 4)]
-    }));
-  }
-
-  function mkNebulae(n) {
-    return Array.from({ length: n }, () => ({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      rx: 100 + Math.random() * 250,
-      ry:  80 + Math.random() * 180,
-      hue: [210, 260, 300, 180][Math.floor(Math.random() * 4)],
-      a: 0.015 + Math.random() * 0.025
-    }));
-  }
-
-  function init() {
-    resize();
-    stars   = mkStars(220);
-    nebulae = mkNebulae(5);
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-
-    // nebulae
-    for (const nb of nebulae) {
-      const g = ctx.createRadialGradient(nb.x, nb.y, 0, nb.x, nb.y, nb.rx);
-      g.addColorStop(0, `hsla(${nb.hue},80%,55%,${nb.a})`);
-      g.addColorStop(1, 'transparent');
-      ctx.save();
-      ctx.scale(1, nb.ry / nb.rx);
-      ctx.beginPath();
-      ctx.arc(nb.x, nb.y * (nb.rx / nb.ry), nb.rx, 0, Math.PI * 2);
-      ctx.fillStyle = g;
-      ctx.fill();
-      ctx.restore();
-    }
-
-    // stars
-    for (const s of stars) {
-      s.x = (s.x + s.vx + W) % W;
-      s.y = (s.y + s.vy + H) % H;
-      s.a = Math.max(0.1, Math.min(1, s.a + s.da));
-      if (s.a <= 0.1 || s.a >= 1) s.da *= -1;
-
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = `hsla(${s.hue},80%,85%,${s.a})`;
-      ctx.fill();
-    }
-
-    requestAnimationFrame(draw);
-  }
-
-  window.addEventListener('resize', () => { resize(); nebulae = mkNebulae(5); });
-  init();
-  draw();
-})();
-</script>
-
-<!-- CARD ENTRANCE ANIMATION -->
-<script>
-(function() {
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (e.isIntersecting) {
-        e.target.style.opacity = '1';
-        e.target.style.transform = 'translateY(0)';
-        io.unobserve(e.target);
-      }
-    }
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.card').forEach((el, i) => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(32px)';
-    el.style.transition = `opacity 0.6s ${i * 0.08}s ease, transform 0.6s ${i * 0.08}s ease, border-color 0.3s, box-shadow 0.3s`;
-    io.observe(el);
-  });
-})();
-</script>
-
 </body>
 </html>
